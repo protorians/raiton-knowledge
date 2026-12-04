@@ -56,7 +56,7 @@
   },
   "devDependencies": {
     "@types/bun": "^1.4.2",
-    "raiton": "^6.20.0-beta.41",
+    "raiton": "^6.20.1-beta.42",
     "typescript": "^7.0.2"
   },
   "engines": {
@@ -71,7 +71,7 @@
     "@raiton/search": "^0.1.0",
     "@raiton/storage": "^0.1.0",
     "@raiton/studio": "^0.1.0",
-    "raiton": "^6.20.0-beta.41"
+    "raiton": "^6.20.1-beta.42"
   },
   "peerDependenciesMeta": {
     "@raiton/agents": {
