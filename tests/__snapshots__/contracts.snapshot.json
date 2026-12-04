@@ -1,0 +1,292 @@
+{
+  "http": {
+    "knowledge.source.connect": {
+      "method": "POST",
+      "path": "/knowledge/sources"
+    },
+    "knowledge.source.delete": {
+      "method": "DELETE",
+      "path": "/knowledge/sources"
+    },
+    "knowledge.sources": {
+      "method": "GET",
+      "path": "/knowledge/sources"
+    },
+    "knowledge.source.resync": {
+      "method": "POST",
+      "path": "/knowledge/sources/resync"
+    },
+    "knowledge.ingest": {
+      "method": "POST",
+      "path": "/knowledge/ingest"
+    },
+    "knowledge.jobs": {
+      "method": "GET",
+      "path": "/knowledge/jobs"
+    },
+    "knowledge.search": {
+      "method": "GET",
+      "path": "/knowledge/search"
+    },
+    "knowledge.document.get": {
+      "method": "GET",
+      "path": "/knowledge/documents/get"
+    },
+    "knowledge.documents": {
+      "method": "GET",
+      "path": "/knowledge/documents"
+    },
+    "knowledge.collections": {
+      "method": "GET",
+      "path": "/knowledge/collections"
+    },
+    "knowledge.citations": {
+      "method": "GET",
+      "path": "/knowledge/citations"
+    },
+    "knowledge.citation.verify": {
+      "method": "GET",
+      "path": "/knowledge/citations/verify"
+    },
+    "knowledge.document.invalidate": {
+      "method": "POST",
+      "path": "/knowledge/documents/invalidate"
+    },
+    "knowledge.reindex": {
+      "method": "POST",
+      "path": "/knowledge/reindex"
+    },
+    "knowledge.freshness": {
+      "method": "GET",
+      "path": "/knowledge/freshness"
+    },
+    "knowledge.drift": {
+      "method": "GET",
+      "path": "/knowledge/drift"
+    },
+    "knowledge.quality.measure": {
+      "method": "POST",
+      "path": "/knowledge/quality/measure"
+    },
+    "knowledge.quality.list": {
+      "method": "GET",
+      "path": "/knowledge/quality"
+    },
+    "knowledge.health": {
+      "method": "GET",
+      "path": "/knowledge/health"
+    }
+  },
+  "cqrs": [
+    {
+      "name": "knowledge.citation.verify",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "knowledge.citations",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "knowledge.collections",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "knowledge.document.get",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "knowledge.document.invalidate",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "knowledge.documents",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "knowledge.drift",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "knowledge.freshness",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "knowledge.health",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "knowledge.ingest",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "knowledge.jobs",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "knowledge.quality.list",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "knowledge.quality.measure",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "knowledge.reindex",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "knowledge.search",
+      "kind": "query",
+      "version": 1
+    },
+    {
+      "name": "knowledge.source.connect",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "knowledge.source.delete",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "knowledge.source.resync",
+      "kind": "command",
+      "version": 1
+    },
+    {
+      "name": "knowledge.sources",
+      "kind": "query",
+      "version": 1
+    }
+  ],
+  "events": [
+    {
+      "name": "knowledge.chunks.indexed",
+      "version": 1
+    },
+    {
+      "name": "knowledge.citation.built",
+      "version": 1
+    },
+    {
+      "name": "knowledge.document.invalidated",
+      "version": 1
+    },
+    {
+      "name": "knowledge.drift.detected",
+      "version": 1
+    },
+    {
+      "name": "knowledge.embeddings.recalculated",
+      "version": 1
+    },
+    {
+      "name": "knowledge.ingestion.completed",
+      "version": 1
+    },
+    {
+      "name": "knowledge.ingestion.failed",
+      "version": 1
+    },
+    {
+      "name": "knowledge.ingestion.started",
+      "version": 1
+    },
+    {
+      "name": "knowledge.installation.completed",
+      "version": 1
+    },
+    {
+      "name": "knowledge.permissions.contradiction",
+      "version": 1
+    },
+    {
+      "name": "knowledge.permissions.denied",
+      "version": 1
+    },
+    {
+      "name": "knowledge.quality.measured",
+      "version": 1
+    },
+    {
+      "name": "knowledge.reindex.requested",
+      "version": 1
+    },
+    {
+      "name": "knowledge.retrieval.executed",
+      "version": 1
+    },
+    {
+      "name": "knowledge.source.connected",
+      "version": 1
+    },
+    {
+      "name": "knowledge.source.orphaned",
+      "version": 1
+    },
+    {
+      "name": "knowledge.source.resynced",
+      "version": 1
+    },
+    {
+      "name": "knowledge.started",
+      "version": 1
+    },
+    {
+      "name": "knowledge.vector-store.unavailable",
+      "version": 1
+    }
+  ],
+  "agents": [
+    {
+      "name": "knowledge.search",
+      "scopes": [
+        "knowledge:read"
+      ]
+    },
+    {
+      "name": "knowledge.ingest",
+      "scopes": [
+        "knowledge:write"
+      ]
+    },
+    {
+      "name": "knowledge.collections",
+      "scopes": [
+        "knowledge:read"
+      ]
+    },
+    {
+      "name": "knowledge.reindex",
+      "scopes": [
+        "knowledge:write"
+      ]
+    }
+  ],
+  "studio": [
+    "sources",
+    "collections",
+    "documents",
+    "search",
+    "citations",
+    "jobs",
+    "freshness",
+    "quality",
+    "health"
+  ]
+}

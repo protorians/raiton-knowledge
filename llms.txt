@@ -1,0 +1,116 @@
+# @raiton/knowledge — llms.txt
+
+> Knowledge and RAG for Raiton: connectors, ingestion, chunking, embeddings,
+> vector stores, hybrid retrieval, citations, permissions and freshness.
+> Framework: Raiton 6.20.0-beta.41. Version: 0.1.0.
+
+## Install
+
+```bash
+bun add @raiton/knowledge
+bun source/bin/index.ts knowledge init --preset local
+```
+
+## Core API
+
+```ts
+import {
+  createKnowledgeKernel,
+  MemoryKnowledgeAdapter,
+  MemoryConnector,
+  KnowledgeRuntime,
+} from "@raiton/knowledge"
+
+const kernel = createKnowledgeKernel({}, {adapter: new MemoryKnowledgeAdapter()})
+KnowledgeRuntime.use(kernel)
+
+kernel.connectors.register(new MemoryConnector([{externalId, title, content, uri?}]))
+const source = await kernel.connectors.connectSource({name, kind: "memory"})
+await kernel.ingest({sourceId: source.id})
+await kernel.search({query, principal: {principalId, tenantId}, topK?, threshold?})
+await kernel.reindex({sourceId | documentId | collectionId})
+await kernel.invalidateDocument(documentId, {reason})
+await kernel.measureQuality({questions})
+await kernel.health()
+```
+
+Services: `kernel.connectors`, `ingestion`, `chunking`, `embeddings`,
+`vectorStores`, `retrieval`, `citations`, `permissions`, `freshness`, `quality`,
+`audit`, `hooks`.
+
+## Capabilities
+
+`foundation`, `connectors`, `ingestion`, `chunking`, `embeddings`,
+`vector-stores`, `retrieval`, `citations`, `permissions`, `freshness`.
+Enabling a capability pulls its dependencies automatically. A disabled capability
+mounts no route, table, command, MCP tool or consumer.
+
+## CQRS names
+
+Commands: `knowledge.source.connect`, `knowledge.source.delete`,
+`knowledge.source.resync`, `knowledge.ingest`, `knowledge.document.invalidate`,
+`knowledge.reindex`, `knowledge.quality.measure`.
+
+Queries: `knowledge.sources`, `knowledge.jobs`, `knowledge.search`,
+`knowledge.document.get`, `knowledge.documents`, `knowledge.collections`,
+`knowledge.citations`, `knowledge.citation.verify`, `knowledge.freshness`,
+`knowledge.drift`, `knowledge.quality.list`, `knowledge.health`.
+
+## MCP tools
+
+- `knowledge.search` — `knowledge:read`
+- `knowledge.ingest` — `knowledge:write`
+- `knowledge.collections` — `knowledge:read`
+- `knowledge.reindex` — `knowledge:write`
+
+## CLI
+
+```bash
+raiton knowledge init [--preset local|team|regulated] [--dry-run] [--force]
+raiton knowledge doctor [--json]
+raiton knowledge capabilities [--json]
+raiton knowledge ingest --source <id|path|url> [--force] [--json]
+raiton knowledge search --query "..." [--collection <id|name>] [--json]
+raiton knowledge reindex [--source|--document|--collection <id>] [--json]
+raiton knowledge generate [--orm prisma|drizzle|typeorm|kysely|sequelize|generic] [--dialect postgres|mysql|sqlite]
+```
+
+Exit codes: `0` success, `1` client/contract/permission/partial, `2` internal or
+configuration failure.
+
+## Configuration
+
+File: `raiton-knowledge.config.json` (`configVersion: 1`) or `raiton.config.ts`
+under `knowledge`. Key sections: `mode`, `capabilities`, `connectors`,
+`ingestion`, `chunking`, `embeddings`, `vectorStores`, `retrieval`, `citations`,
+`permissions`, `freshness`, `quality`, `persistence`.
+
+Defaults: hybrid retrieval, topK 5, threshold 0.05, chunk size 800 / overlap 100,
+model `raiton-hash` v1 / 64 dimensions, memory vector store, ACL mode `source`,
+TTL 30 days.
+
+## Security rules
+
+- Effective tenant is server-side; a client contradiction is audited and ignored.
+- ACL filters run before scoring and again at citation build.
+- Citations require an indexed document and an accessible source.
+- Failed embedding/vector writes never mark a document indexed.
+- No secret, content or snippet in audit/event payloads.
+- External providers are injected; the core ships no client and fails closed.
+
+## Errors
+
+Stable `KNOWLEDGE_*` codes. Highlights: `KNOWLEDGE_CONFIG_INVALID` (500),
+`KNOWLEDGE_TENANT_REQUIRED` (403), `KNOWLEDGE_PERMISSION_DENIED` (403),
+`KNOWLEDGE_INGESTION_FAILED` (500), `KNOWLEDGE_EMBEDDING_DIMENSION_MISMATCH` (422),
+`KNOWLEDGE_INDEX_UNAVAILABLE` (503), `KNOWLEDGE_CITATION_INACCESSIBLE` (403).
+Full catalogue: `docs/errors.md`.
+
+## Tests
+
+```bash
+bun install && bun run typecheck && bun test tests
+```
+
+Docs: `README.md`, `README.fr.md`, `docs/errors.md`, `docs/security.md`,
+`docs/migration.md`, `AGENTS.md`.
