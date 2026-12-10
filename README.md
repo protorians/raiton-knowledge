@@ -93,6 +93,16 @@ A disabled capability mounts no route, table, command, MCP tool or consumer. The
 capability graph is resolved automatically: enabling `retrieval` also enables
 `vector-stores`, `embeddings`, `ingestion`, `connectors` and `foundation`.
 
+## Artifact Bridge
+
+The Bolt is consumed through the Raiton **Artifact Bridge**, the default integration path. Its `package.json` declares:
+
+```json
+"raiton": { "artifacts": "./source/artifacts.ts" }
+```
+
+The bridge discovers and mounts `KnowledgePlugin`, the CQRS handlers, events, HTTP contracts, `KnowledgeMcpServer`, agent tools, Studio resources and job descriptors. Application code does not call `app.register(new KnowledgePlugin())` or wire a surface manually. The programmatic plugin stays available through `@raiton/knowledge/plugin` for integrations outside the bridge.
+
 ## Surfaces
 
 - **REST** — schema-first contracts in `KNOWLEDGE_HTTP_CONTRACTS`, with method, path and scopes.

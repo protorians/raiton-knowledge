@@ -94,6 +94,16 @@ Une capacité désactivée ne monte ni route, ni table, ni commande, ni outil MC
 consommateur. Le graphe est résolu automatiquement : activer `retrieval` active
 aussi `vector-stores`, `embeddings`, `ingestion`, `connectors` et `foundation`.
 
+## Artifact Bridge
+
+Le Bolt se consomme via l'**Artifact Bridge** Raiton, chemin d'intégration par défaut. Son `package.json` déclare :
+
+```json
+"raiton": { "artifacts": "./source/artifacts.ts" }
+```
+
+Le bridge découvre et monte `KnowledgePlugin`, les handlers CQRS, les événements, les contrats HTTP, `KnowledgeMcpServer`, les outils d'agents, les ressources Studio et les descripteurs de jobs. Le code applicatif n'appelle pas `app.register(new KnowledgePlugin())` et ne câble aucune surface à la main. Le plugin programmatique reste disponible via `@raiton/knowledge/plugin` pour les intégrations hors bridge.
+
 ## Surfaces
 
 - **REST** — contrats schema-first dans `KNOWLEDGE_HTTP_CONTRACTS`, avec méthode, chemin et scopes.
