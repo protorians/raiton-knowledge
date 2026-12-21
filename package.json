@@ -1,6 +1,6 @@
 {
   "name": "@raiton/knowledge",
-  "version": "0.1.0-beta.1",
+  "version": "0.1.0-beta.2",
   "description": "Knowledge and RAG for the Raiton framework: connectors, ingestion, chunking, embeddings, vector stores, hybrid retrieval, citations, permissions and freshness.",
   "repository": {
     "type": "git",
@@ -56,7 +56,7 @@
   },
   "devDependencies": {
     "@types/bun": "^1.4.2",
-    "raiton": "^6.20.1-beta.42",
+    "raiton": "^6.22.0-beta.48",
     "typescript": "^7.0.2"
   },
   "engines": {
@@ -71,7 +71,7 @@
     "@raiton/search": "^0.1.0",
     "@raiton/storage": "^0.1.0",
     "@raiton/studio": "^0.1.0",
-    "raiton": "^6.20.1-beta.42"
+    "raiton": "^6.22.0-beta.48"
   },
   "peerDependenciesMeta": {
     "@raiton/agents": {
