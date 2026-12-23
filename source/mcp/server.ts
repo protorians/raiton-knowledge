@@ -1,4 +1,4 @@
-import {McpArg, McpServer, McpTool} from "raiton/framework"
+import {Hookable, McpArg, McpServer, McpTool} from "raiton/framework"
 import {KnowledgeRuntime} from "../kernel.ts"
 
 function kernel() {
@@ -12,9 +12,10 @@ function kernel() {
  * services as HTTP, CLI and Studio: tenant resolution, ACL filtering and
  * citation verification are never reimplemented here.
  */
+@Hookable()
 @McpServer({
   name: "knowledge",
-  version: "0.1.0",
+  version: "0.1.0-beta.3",
   path: "/__raiton/mcp/knowledge",
   description: "RAG et mémoire : connecteurs, ingestion, retrieval hybride, citations, permissions et fraîcheur.",
   exposeDestructive: false,

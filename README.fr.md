@@ -5,7 +5,7 @@
 > Connecteurs, ingestion, chunking, embeddings, vector stores, retrieval hybride, citations, permissions et fraîcheur.
 
 **Famille** : IA & Agents  
-**Framework cible** : Raiton `6.22.0-beta.48`
+**Framework cible** : Raiton `6.23.2-beta.51`
 
 ## Objectif
 

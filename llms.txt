@@ -2,7 +2,7 @@
 
 > Knowledge and RAG for Raiton: connectors, ingestion, chunking, embeddings,
 > vector stores, hybrid retrieval, citations, permissions and freshness.
-> Framework: Raiton 6.22.0-beta.48. Version: 0.1.0.
+> Framework: Raiton 6.23.2-beta.51. Version: 0.1.0-beta.3.
 
 ## Install
 

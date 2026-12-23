@@ -1,4 +1,5 @@
 import {CommandHandler, QueryHandler} from "raiton/cqrs"
+import {Hookable} from "raiton/framework"
 import {KnowledgeRuntime} from "../kernel.ts"
 import type {
   ChunkStrategy,
@@ -40,6 +41,7 @@ function principalOf(payload: Record<string, any>): KnowledgePrincipal {
 
 // Sources -------------------------------------------------------------------
 
+@Hookable()
 @CommandHandler(C.ConnectSourceCommand)
 export class ConnectSourceHandler {
   async handle(message: any) {
@@ -59,6 +61,7 @@ export class ConnectSourceHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.DeleteSourceCommand)
 export class DeleteSourceHandler {
   async handle(message: any) {
@@ -69,6 +72,7 @@ export class DeleteSourceHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListSourcesQuery)
 export class ListSourcesHandler {
   async handle(message: any) {
@@ -81,6 +85,7 @@ export class ListSourcesHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.ResyncSourceCommand)
 export class ResyncSourceHandler {
   async handle(message: any) {
@@ -93,6 +98,7 @@ export class ResyncSourceHandler {
 
 // Ingestion -----------------------------------------------------------------
 
+@Hookable()
 @CommandHandler(C.IngestCommand)
 export class IngestHandler {
   async handle(message: any) {
@@ -107,6 +113,7 @@ export class IngestHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListJobsQuery)
 export class ListJobsHandler {
   async handle(message: any) {
@@ -122,6 +129,7 @@ export class ListJobsHandler {
 
 // Retrieval and citations ---------------------------------------------------
 
+@Hookable()
 @QueryHandler(C.SearchQuery)
 export class SearchHandler {
   async handle(message: any) {
@@ -141,6 +149,7 @@ export class SearchHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.GetDocumentQuery)
 export class GetDocumentHandler {
   async handle(message: any) {
@@ -151,6 +160,7 @@ export class GetDocumentHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListDocumentsQuery)
 export class ListDocumentsHandler {
   async handle(message: any) {
@@ -162,6 +172,7 @@ export class ListDocumentsHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListCollectionsQuery)
 export class ListCollectionsHandler {
   async handle(message: any) {
@@ -172,6 +183,7 @@ export class ListCollectionsHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListCitationsQuery)
 export class ListCitationsHandler {
   async handle(message: any) {
@@ -184,6 +196,7 @@ export class ListCitationsHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.VerifyCitationQuery)
 export class VerifyCitationHandler {
   async handle(message: any) {
@@ -197,6 +210,7 @@ export class VerifyCitationHandler {
 
 // Freshness and reindex -----------------------------------------------------
 
+@Hookable()
 @CommandHandler(C.InvalidateDocumentCommand)
 export class InvalidateDocumentHandler {
   async handle(message: any) {
@@ -208,6 +222,7 @@ export class InvalidateDocumentHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.ReindexCommand)
 export class ReindexHandler {
   async handle(message: any) {
@@ -222,6 +237,7 @@ export class ReindexHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.FreshnessQuery)
 export class FreshnessHandler {
   async handle(message: any) {
@@ -229,6 +245,7 @@ export class FreshnessHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.DriftQuery)
 export class DriftHandler {
   async handle(message: any) {
@@ -238,6 +255,7 @@ export class DriftHandler {
 
 // Quality and health --------------------------------------------------------
 
+@Hookable()
 @CommandHandler(C.MeasureQualityCommand)
 export class MeasureQualityHandler {
   async handle(message: any) {
@@ -253,6 +271,7 @@ export class MeasureQualityHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListQualityQuery)
 export class ListQualityHandler {
   async handle(message: any) {
@@ -264,6 +283,7 @@ export class ListQualityHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.KnowledgeHealthQuery)
 export class KnowledgeHealthHandler {
   async handle() {

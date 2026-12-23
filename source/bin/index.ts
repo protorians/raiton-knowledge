@@ -4,7 +4,7 @@ import {Command} from "commander"
 import {RaitonCommands, RaitonConfig} from "raiton/core"
 import KnowledgeCommand from "../commands/definitions.ts"
 
-const cli = new Command().name("raiton-knowledge").version("0.1.0")
+const cli = new Command().name("raiton-knowledge").version("0.1.0-beta.3")
 
 try {
   await RaitonConfig.sync(process.cwd())

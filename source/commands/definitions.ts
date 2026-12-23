@@ -65,7 +65,7 @@ export abstract class KnowledgeDomainCommand extends RaitonCommand {
 export default class KnowledgeCommand extends KnowledgeDomainCommand {
   readonly name = "knowledge"
   readonly description = "Connaissance et RAG (@raiton/knowledge)"
-  readonly version = "0.1.0"
+  readonly version = "0.1.0-beta.3"
 
   register(): void {
     const knowledge = this.knowledgeParent
